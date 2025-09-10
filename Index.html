@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel Advogada</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="app.js" defer></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <ul>
+      <li data-tab="home" class="tab-btn active">Home</li>
+      <li data-tab="agenda" class="tab-btn">Agenda</li>
+      <li data-tab="clientes" class="tab-btn">Clientes</li>
+      <li data-tab="financeiro" class="tab-btn">Financeiro</li>
+      <li data-tab="lembretes" class="tab-btn">Lembretes</li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Home -->
+    <section id="home" class="tab active">
+      <h2>Atendimentos de Hoje</h2>
+      <ul id="lista-atendimentos"></ul>
+
+      <div class="dashboard">
+        <div class="card">
+          <h3>Faturamento do Mês</h3>
+          <p id="faturamento">R$ 0,00</p>
+        </div>
+        <div class="card">
+          <h3>Novos Clientes</h3>
+          <canvas id="grafico1"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agenda -->
+    <section id="agenda" class="tab">
+      <h2>Agenda</h2>
+      <div class="calendar">
+        <div class="calendar-header">
+          <button id="prevMonth">&lt;</button>
+          <h3 id="monthYear"></h3>
+          <button id="nextMonth">&gt;</button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid">
+          <!-- Dias vão ser inseridos via JS -->
+        </div>
+      </div>
+      <div id="atendimentosDoDia">
+        <h3>Atendimentos do Dia</h3>
+        <ul id="listaAtendimentosDia"></ul>
+      </div>
+    </section>
+    
+
+    <!-- Clientes -->
+    <section id="clientes" class="tab">
+      <div class="clientes-header">
+        <h2>Clientes</h2>
+        <button id="abrirForm" class="btn-salvar">Cadastrar Cliente</button>
+      </div>
+      <div class="tabela-clientes-container">
+        <table id="tabelaClientes">
+          <thead>
+            <tr>
+              <th>Nome</th><th>Tipo Cliente</th><th>CPF/CNPJ</th><th>Telefone</th>
+              <th>Categoria</th><th>Tipo Serviço</th><th>Data 1º Atendimento</th>
+              <th>Processo</th><th>Status Cliente</th><th>Status Serviço</th>
+              <th>Data</th><th>Estado Civil</th><th>Profissão</th><th>Origem</th>
+              <th>Tipo Processo</th><th>Parte Processo</th><th>Estado</th><th>Cidade</th>
+              <th>Observações</th><th>Lembretes</th><th>Agendamento</th>
+              <th>Senha INSS</th><th>Status Pagamento</th><th>Forma de Pagamento</th><th>Valor</th>
+            </tr>
+          </thead>
+          <tbody id="listaClientes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Modal Formulário -->
+    <div id="modalForm" class="modal">
+      <div class="modal-content">
+        <span id="fecharModal" class="close">&times;</span>
+        <h2>Cadastrar Cliente</h2>
+        <form id="clienteForm">
+          <label for="nome">Nome</label><input type="text" id="nome" required>
+          <label for="tipoCliente">Tipo Cliente</label>
+          <select id="tipoCliente"><option value="Pessoa Física">Pessoa Física</option><option value="Pessoa Jurídica">Pessoa Jurídica</option></select>
+          <label for="cpf">CPF / CNPJ</label><input type="text" id="cpf">
+          <label for="telefone">Telefone</label><input type="tel" id="telefone">
+          <label for="categoria">Categoria</label><input type="text" id="categoria">
+          <label for="tipoServico">Tipo de Serviço</label><input type="text" id="tipoServico">
+          <label for="dataAtendimento">Data 1º Atendimento</label><input type="date" id="dataAtendimento">
+          <label for="processo">Processo</label><input type="text" id="processo">
+          <label for="statusCliente">Status do Cliente</label>
+          <select id="statusCliente"><option value="Ativo">Ativo</option><option value="Inativo">Inativo</option></select>
+          <label for="statusServico">Status do Serviço</label><input type="text" id="statusServico">
+          <label for="data">Data</label><input type="date" id="data">
+          <label for="estadoCivil">Estado Civil</label><input type="text" id="estadoCivil">
+          <label for="profissao">Profissão</label><input type="text" id="profissao">
+          <label for="origem">Origem</label><input type="text" id="origem">
+          <label for="tipoProcesso">Tipo de Processo</label><input type="text" id="tipoProcesso">
+          <label for="parteProcesso">Parte do Processo</label><input type="text" id="parteProcesso">
+          <label for="estado">Estado</label><input type="text" id="estado">
+          <label for="cidade">Cidade</label><input type="text" id="cidade">
+          <label for="observacoes">Observações</label><textarea id="observacoes"></textarea>
+          <label for="lembretes">Adicionar Lembretes</label><textarea id="lembretes"></textarea>
+          <label for="agendamento">Agendar Atendimento</label><input type="date" id="agendamento">
+          <label for="senhaInss">Senha INSS</label><input type="password" id="senhaInss">
+          <label for="statusPagamento">Status do Pagamento</label>
+          <select id="statusPagamento"><option value="Pago">Pago</option><option value="Pendente">Pendente</option></select>
+          <label for="formaPagamento">Forma de Pagamento</label><input type="text" id="formaPagamento">
+          <label for="valor">Valor</label><input type="number" id="valor" step="0.01">
+          <button type="submit" class="btn-salvar">Salvar Cliente</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Financeiro -->
+    <section id="financeiro" class="tab">
+      <h2>Financeiro</h2>
+      <p>Em breve...</p>
+    </section>
+
+    <!-- Lembretes -->
+    <section id="lembretes" class="tab">
+      <h2>Lembretes</h2>
+      <ul id="listaLembretes"></ul>
+    </section>
+  </main>
+</body>
+</html>
