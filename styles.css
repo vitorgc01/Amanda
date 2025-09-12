@@ -14,20 +14,6 @@ body {
   padding-bottom: 20px;
 }
 
-/* ---------------- LOGO DE FUNDO ---------------- */
-body::before {
-  content: "";
-  background: url('logo.png') no-repeat center center;
-  background-size: contain;
-  opacity: 0.08;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-}
-
 /* ---------------- NAVBAR ---------------- */
 nav {
   background-color: #1e3a8a;
@@ -64,23 +50,51 @@ main {
   display: block;
 }
 
-/* ---------------- DASHBOARD ---------------- */
-.dashboard-cards {
+/* ---------------- HOME ---------------- */
+.home-header {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.faturamento {
+  font-size: 20px;
+  font-weight: bold;
+  color: #2ecc71;
+  background-color: #e6f4ea;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.home-container {
+  display: flex;
   gap: 20px;
-  margin-top: 20px;
+  flex-wrap: wrap;
 }
-.dashboard-cards > div {
-  background: #fff;
-  padding: 20px;
-  border-radius: 12px;
+
+.home-left {
+  flex: 1 1 400px;
+}
+
+.home-right {
   flex: 1 1 300px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
-#graficoContainer {
+
+.home-box {
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.grafico-pequeno {
   width: 100%;
-  height: 300px;
+  height: 150px;
 }
 
 /* ---------------- TABLES ---------------- */
@@ -94,7 +108,7 @@ table {
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 table th, table td {
-  padding: 10px;
+  padding: 8px;
   text-align: left;
 }
 table th {
@@ -104,6 +118,8 @@ table th {
 tr:nth-child(even) {
   background-color: #f0f0f0;
 }
+
+/* ---------------- BOTÕES ---------------- */
 button {
   padding: 5px 10px;
   background-color: #1e3a8a;
@@ -111,10 +127,26 @@ button {
   border: none;
   border-radius: 5px;
   cursor: pointer;
+  transition: 0.3s;
 }
 button:hover {
   background-color: #374eb8;
 }
+
+/* Botões de ação cliente */
+.action-btn {
+  margin-right: 5px;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  text-align: center;
+  font-weight: bold;
+}
+.edit-btn { background-color: #f1c40f; }
+.edit-btn:hover { background-color: #d4ac0d; }
+.delete-btn { background-color: #e74c3c; }
+.delete-btn:hover { background-color: #c0392b; }
 
 /* ---------------- MODAL ---------------- */
 .modal {
@@ -168,17 +200,11 @@ form button[type="submit"] {
 .parcela-vencida {
   background-color: #ffe5e5 !important;
 }
+.parcela-paga {
+  background-color: #e6f4ea !important;
+}
 
 /* ---------------- AGENDA ---------------- */
-.calendar-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-.calendar-controls button {
-  padding: 8px 12px;
-}
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -199,28 +225,6 @@ form button[type="submit"] {
   background-color: #1e3a8a;
   color: #fff;
 }
-#listaAtendimentosDia {
-  margin-top: 10px;
-  list-style: none;
-  padding-left: 0;
-}
-#listaAtendimentosDia li {
-  background: #fff;
-  padding: 8px 10px;
-  border-radius: 8px;
-  margin-bottom: 5px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-/* ---------------- LEMBRETES ---------------- */
-#lembretesTexto {
-  width: 100%;
-  height: 150px;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  resize: vertical;
-}
 
 /* ---------------- PARCELAS DINÂMICAS ---------------- */
 #parcelasContainer label {
@@ -228,11 +232,12 @@ form button[type="submit"] {
 }
 #parcelasContainer input {
   margin-bottom: 10px;
+  width: 100%;
 }
 
 /* ---------------- RESPONSIVO ---------------- */
 @media (max-width: 768px) {
-  .dashboard-cards {
+  .home-container {
     flex-direction: column;
   }
   nav ul {
@@ -242,30 +247,3 @@ form button[type="submit"] {
     font-size: 12px;
   }
 }
-/* ---------------- LOADING OVERLAY ---------------- */
-#loadingOverlay {
-  display: none;
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(0,0,0,0.5);
-  z-index: 9999;
-  justify-content: center;
-  align-items: center;
-}
-#loadingOverlay span {
-  background: #fff;
-  padding: 20px 30px;
-  border-radius: 12px;
-  font-weight: bold;
-  color: #1e3a8a;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
-
-/* Correção inputs modal */
-.modal-content form {
-  display: flex;
-  flex-direction: column;
-}
-
-
